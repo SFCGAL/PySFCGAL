@@ -45,6 +45,7 @@ def test_rotate(coordinates, angle, expected_coordinates):
     )
 
 
+@pytest.mark.filterwarnings("ignore::DeprecationWarning")
 @pytest.mark.parametrize(
     "coordinates, angle, center_coordinates, expected_coordinates",
     [
