@@ -56,7 +56,7 @@ jobs:
         run: LD_LIBRARY_PATH=/usr/local/lib python3 -m pytest tests/
 
   test-macos:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
