@@ -66,7 +66,7 @@ test:unit-linux:
       - master
     changes:
       - "pysfcgal/**/*.{c,py}"
-      - "tests/**/*.py"
+      - "tests/**/*.{py,wkt}"
       - ".gitlab-ci.yml"
   before_script:
     - $PYTHON -m venv venv
@@ -100,7 +100,7 @@ test:unit-macos:
       - master
     changes:
       - "pysfcgal/**/*.{c,py}"
-      - "tests/**/*.py"
+      - "tests/**/*.{py,wkt}"
       - ".gitlab-ci.yml"
   before_script:
     - brew update
