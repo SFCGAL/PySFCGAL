@@ -196,6 +196,9 @@ build:windows-osgeo4w-wheel:
       variables:
         SFCGAL_VERSION: "latest"
       allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == 'web'
+      variables:
+        SFCGAL_VERSION: "latest"
   artifacts:
     paths:
       - dist_windows
@@ -239,6 +242,9 @@ build:linux-wheel-python:
         SFCGAL_VERSION: "latest"
       when: manual
       allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == 'web'
+      variables:
+        SFCGAL_VERSION: "latest"
   variables:
     SFCGAL_REGISTRY: registry.gitlab.com/sfcgal/sfcgal
   parallel:
@@ -288,6 +294,7 @@ build:macos-wheel-python:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
       when: manual
       allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == 'web'
   parallel:
     matrix:
       - PYTHON_VERSION: ['3.10', '3.11', '3.12', '3.13', '3.14']
