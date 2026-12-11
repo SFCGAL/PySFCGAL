@@ -88,7 +88,7 @@ test:unit-macos:
   stage: 🤞 test
   tags:
     - saas-macos-large-m2pro
-  image: macos-15-xcode-16
+  image: macos-27-xcode-27
   variables:
     HOMEBREW_NO_AUTO_UPDATE: 1
     HOMEBREW_NO_INSTALL_UPGRADE: 1
@@ -277,7 +277,7 @@ build:macos-wheel-python:
   stage: 📦 build
   tags:
     - saas-macos-large-m2pro
-  image: macos-15-xcode-16
+  image: macos-27-xcode-27
   variables:
     HOMEBREW_NO_AUTO_UPDATE: 1
     HOMEBREW_NO_INSTALL_UPGRADE: 1
