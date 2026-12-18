@@ -47,6 +47,12 @@ PRIMITIVES_FACTORY = [
         [(471.238898, 785.398163), (471.238898, 785.398163)],
     ),
     (
+        primitive.PrimitiveType.PYRAMID,
+        primitive.Pyramid,
+        {"base_side_length": 5.0, "height": 15.0, "base_num_sides": 4},
+        [(177.069063, 125.0), (177.069063, 125.0)],
+    ),
+    (
         primitive.PrimitiveType.SPHERE,
         primitive.Sphere,
         {"radius": 8.0, "num_subdivisions": 2},
@@ -83,9 +89,9 @@ def test_create_from_base_class(primitive_type):
             assert prim[param_name] == double_value
             double_value -= 1.0
         elif param_type == primitive.ParameterType.INT:
-            assert prim[param_name] != 4
-            prim[param_name] = 4
-            assert prim[param_name] == 4
+            assert prim[param_name] != 5
+            prim[param_name] = 5
+            assert prim[param_name] == 5
         else:
             assert False
 

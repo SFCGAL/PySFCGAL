@@ -32,6 +32,7 @@ class PrimitiveType(IntEnum):
     CONE = lib.SFCGAL_TYPE_CONE, "Cone"
     CUBE = lib.SFCGAL_TYPE_CUBE, "Cube"
     CYLINDER = lib.SFCGAL_TYPE_CYLINDER, "Cylinder"
+    PYRAMID = lib.SFCGAL_TYPE_PYRAMID, "Pyramid"
     SPHERE = lib.SFCGAL_TYPE_SPHERE, "Sphere"
     TORUS = lib.SFCGAL_TYPE_TORUS, "Torus"
 

@@ -18,6 +18,7 @@ class PrimitiveType(IntEnum):
     CONE = ...
     CUBE = ...
     CYLINDER = ...
+    PYRAMID = ...
     SPHERE = ...
     TORUS = ...
 
@@ -151,6 +152,21 @@ class Cylinder(Primitive):
             radius: float = ...,
             height: float = ...,
             num_radial: int = ...,
+            center: Point | None = None
+    ) -> None: ...
+
+
+class Pyramid(Primitive):
+    base_side_length: float
+    height: float
+    base_num_sides: int
+
+    def __init__(
+            self,
+            *,
+            base_side_length: float = ...,
+            height: float = ...,
+            base_num_sides: int = ...,
             center: Point | None = None
     ) -> None: ...
 
