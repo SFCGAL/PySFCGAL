@@ -528,7 +528,7 @@ sfcgal_linestring_num_points(const sfcgal_geometry_t *linestring);
  * @param linestring the input SFCGAL::LineString
  * @param index is the point index in the SFCGAL::LineString
  * @pre linestring must be a SFCGAL::LineString
- * @pre index >= 0 and indx < sfcgal_linestring_num_points
+ * @pre index >= 0 and index < sfcgal_linestring_num_points
  * @post the returned SFCGAL::Point is not writable and must not be deallocated
  * by the caller
  * @return the ith point of linestring
@@ -999,7 +999,7 @@ sfcgal_solid_num_shells(const sfcgal_geometry_t *solid);
  * @param solid the input geometry
  * @param index index of the shell in the solid
  * @pre solid must be a SFCGAL::Solid
- * @pre indx >= 0 and index < sfcgal_solid_num_shells( tin )
+ * @pre index >= 0 and index < sfcgal_solid_num_shells( tin )
  * @post the returned SFCGAL::PolyhedralSurface is not writable and must not be
  * deallocated by the caller
  * @return The ith shell of solid
@@ -2534,11 +2534,12 @@ typedef enum {
   SFCGAL_TYPE_CUBE,
   SFCGAL_TYPE_CYLINDER,
   SFCGAL_TYPE_SPHERE,
-  SFCGAL_TYPE_TORUS
+  SFCGAL_TYPE_TORUS,
+  SFCGAL_TYPE_PYRAMID
 } sfcgal_primitive_type_t;
 
 /**
- * Returns the type of a given primtive
+ * Returns the type of a given primitive
  * @param primitive the input primitive
  * @return the type of primitive
  * @ingroup capi
@@ -2557,6 +2558,23 @@ sfcgal_primitive_type_id(const sfcgal_primitive_t *primitive);
  */
 sfcgal_primitive_t *
 sfcgal_primitive_create(sfcgal_primitive_type_t primitive_type);
+
+/**
+ * @brief Creates a pyramid whose regular polygon base is given by its side
+ * length.
+ *
+ * The base circumradius is base_side_length / (2 sin(pi / base_num_sides)).
+ * @param base_side_length The length of one side of the base, greater than 0.
+ * @param height The pyramid height, greater than 0.
+ * @param base_num_sides The number of sides of the base, at least 3.
+ * @return A pointer to an allocated ::sfcgal_primitive_t object, to be freed
+ * by calling sfcgal_primitive_delete(), or NULL and an error if a parameter is
+ * not valid.
+ * @ingroup capi
+ */
+sfcgal_primitive_t *
+sfcgal_primitive_create_pyramid(double base_side_length, double height,
+                                unsigned int base_num_sides);
 
 /**
  * @brief Deletes a previously allocated primitive.
@@ -2789,6 +2807,35 @@ sfcgal_primitive_t *
 sfcgal_primitive_scale(const sfcgal_primitive_t *primitive, double sx,
                        double sy, double sz, double cx, double cy, double cz);
 
+/**
+ * Polygon repair rules
+ * @ingroup capi
+ */
+typedef enum {
+  SFCGAL_POLYGON_REPAIR_EVEN_ODD, ///< Even-odd rule (default, available in
+                                  ///< CGAL 6.0+)
+  SFCGAL_POLYGON_REPAIR_NON_ZERO, ///< Non-zero winding rule (requires
+                                  ///< CGAL 6.1+)
+  SFCGAL_POLYGON_REPAIR_UNION, ///< Union of all polygons (requires CGAL 6.1+)
+  SFCGAL_POLYGON_REPAIR_INTERSECTION ///< Intersection of all polygons (requires
+                                     ///< CGAL 6.1+)
+} sfcgal_polygon_repair_rule_t;
+
+/**
+ * Repairs invalid polygons using CGAL's 2D Polygon Repair algorithm
+ * @param geom The input geometry (must be a Polygon or MultiPolygon)
+ * @param repair_rule The repair strategy to use (EVEN_ODD, NON_ZERO, UNION, or
+ * INTERSECTION)
+ * @return A new geometry representing the repaired polygon(s)
+ * @pre geom must be a Polygon or MultiPolygon
+ * @post The returned geometry must be deallocated by the caller
+ * @note Returns NULL on error
+ * @note CGAL 6.1+ required for NON_ZERO, UNION, and INTERSECTION rules
+ * @ingroup capi
+ */
+sfcgal_geometry_t *
+sfcgal_geometry_polygon_repair(const sfcgal_geometry_t     *geom,
+                               sfcgal_polygon_repair_rule_t repair_rule);
 
 /**
  * Splits the given geometry with a plane defined by a point and a normal
