@@ -18,7 +18,7 @@ RUN echo "/SFCGAL/build/src" > /etc/ld.so.conf.d/sfcgal.conf && \
     ldconfig
 
 # install dependencies
-RUN apt update && apt install --yes --no-install-recommends gcc libboost-serialization1.74.0 libgmpxx4ldbl libstdc++-12-dev patchelf
+RUN apt update && apt install --yes --no-install-recommends gcc libboost-serialization1.74.0 libgmpxx4ldbl libstdc++-12-dev
 
 # copy files
 COPY setup.py README.md ci/increment_version.py ./
@@ -30,7 +30,7 @@ RUN if [ "$DEVEL_VERSION" = "true" ]; then python3 increment_version.py ${DEVEL_
 # generate the wheel
 RUN python3 -m venv venv && \
     . venv/bin/activate
-RUN python3 -m pip install -U pip build auditwheel twine
+RUN python3 -m pip install -U pip build auditwheel patchelf twine
 RUN CFLAGS=-I/SFCGAL/build/include LDFLAGS=-L/SFCGAL/build/src python3 -m build
 RUN auditwheel repair dist/*.whl -w /dist_linux_${PYTHON_WHEEL_VERSION}/ --plat manylinux_2_35_x86_64
 
