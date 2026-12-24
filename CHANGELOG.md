@@ -1,5 +1,9 @@
 # PySFCGAL Changelog
 
+## v2.3.1 (2026-12-24)
+
+This is a bug-fix release. It follows the changes upstream on the SFCGAL side (see [the SFCGAL documentation](https://sfcgal.gitlab.io/SFCGAL/history/#changelog-sfcgal-231-2026-12-24)).
+
 ## v2.3.0 (2026-06-19)
 
 This version follows the changes upstream on the SFCGAL side (see [the SFCGAL documentation](https://sfcgal.gitlab.io/SFCGAL/history/#changelog-sfcgal-230-2026-06-12)).
